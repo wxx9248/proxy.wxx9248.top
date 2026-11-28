@@ -1,0 +1,43 @@
+---
+import "@/styles/tokens.css";
+import "@/styles/page.css";
+import Caption from "@/components/Caption.astro";
+import Still from "@/components/Still.astro";
+import { resolve } from "@wxx9248/colors";
+
+const glyph = resolve("azure.400");
+// A packet and the barrier it meets
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="11" cy="16" r="7" fill="${glyph}"/><rect x="22" y="4" width="4" height="24" rx="1" fill="${glyph}"/></svg>`;
+const faviconUrl = `data:image/svg+xml,${encodeURIComponent(favicon)}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>Quantum tunneling</title>
+    <meta name="description" content="A wave packet meets a barrier." />
+    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+  </head>
+  <body>
+    <div id="still" aria-hidden="true">
+      <Still />
+    </div>
+    <main>
+      <canvas
+        id="field"
+        role="img"
+        aria-label="A glowing wave packet travels toward a barrier; most of it reflects, and a faint part passes through to the other side."
+      ></canvas>
+      <Caption />
+    </main>
+    <script>
+      import "@/main";
+    </script>
+  </body>
+</html>

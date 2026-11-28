@@ -1,0 +1,22 @@
+/*
+ * Design tokens: the only place design values are defined. Colours are the
+ * --palette-* steps from @wxx9248/colors. The page is dark only.
+ */
+@import "@wxx9248/colors/index.css";
+
+:root {
+  color-scheme: dark;
+
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-caption: 0.8125rem;
+  --leading: 1.7;
+
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+
+  --fade: 600ms ease;
+
+  --z-still: 0;
+  --z-field: 1;
+  --z-caption: 2;
+}

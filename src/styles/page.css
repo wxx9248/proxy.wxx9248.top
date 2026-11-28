@@ -1,0 +1,81 @@
+/*
+ * A full-viewport stage: the build-time still underneath, the live canvas
+ * over it (faded in once it has drawn a frame), the caption on top.
+ */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--palette-gray-900);
+}
+
+#still,
+#field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#still {
+  z-index: var(--z-still);
+}
+
+#still svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * The still is drawn for landscape. In portrait the live scene travels top
+ * to bottom, so the still turns a quarter clockwise to match.
+ */
+@media (orientation: portrait) {
+  #still svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+#field {
+  z-index: var(--z-field);
+  opacity: 0;
+  transition: opacity var(--fade);
+  touch-action: none;
+}
+
+.live #field {
+  opacity: 1;
+}
+
+.caption {
+  position: fixed;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+  left: calc(var(--space-5) + env(safe-area-inset-left));
+  z-index: var(--z-caption);
+  margin: 0;
+  color: var(--palette-gray-500);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: var(--leading);
+  pointer-events: none;
+}
+
+.equation {
+  display: block;
+}
+
+.hint {
+  display: none;
+}
+
+.live .hint {
+  display: block;
+}

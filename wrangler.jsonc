@@ -1,0 +1,23 @@
+// Cloudflare Worker that serves the landing page: static assets only, no Worker code.
+// Workers Builds deploys master with `wrangler deploy`; other branches get a
+// Preview from `wrangler preview`, which is the pull request's status check.
+// tests/unit/routes.test.ts checks this file against dist/.
+{
+  "name": "proxy",
+  // At most the newest date the pinned wrangler's workerd supports.
+  "compatibility_date": "2026-11-11",
+  // There is deliberately no `main`, `assets.run_worker_first` or `cache`:
+  // without Worker code, static asset requests are free and unlimited.
+  "assets": {
+    "directory": "./dist"
+  },
+  // Required by `wrangler preview`; Previews use the settings above
+  "previews": {},
+  // Routes, not a custom domain: proxy.wxx9248.top already exists, proxied, in
+  // front of the origin, and a custom domain would take the whole host. Only
+  // the paths listed here reach the Worker; everything else keeps going to the
+  // origin. A pattern without * matches that exact URL only, so "/" reaches the
+  // Worker while "/anything" and "/?x=1" go to the origin. The page inlines
+  // everything it needs, so "/" is the only path it uses.
+  "routes": [{ "pattern": "proxy.wxx9248.top/", "zone_name": "wxx9248.top" }]
+}

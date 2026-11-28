@@ -1,0 +1,44 @@
+---
+import { palette, toHex } from "@/app/palette";
+import { computeStill } from "@/physics/still";
+
+const { height, layers, wallEnd, wallStart, width } = computeStill();
+const wallWidth = wallEnd - wallStart;
+---
+
+<svg
+  viewBox={`0 0 ${width} ${height}`}
+  preserveAspectRatio="xMidYMid slice"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  {layers.map(({ color, d }) => (
+    <path
+      d={d}
+      fill="none"
+      stroke={color}
+      stroke-width="1"
+      vector-effect="non-scaling-stroke"
+    />
+  ))}
+  <rect
+    x={wallStart}
+    y="0"
+    width={wallWidth}
+    height={height}
+    fill={toHex(palette.wall)}
+  ></rect>
+  <rect
+    x={wallStart}
+    y="0"
+    width="1"
+    height={height}
+    fill={toHex(palette.wallEdge)}
+  ></rect>
+  <rect
+    x={wallEnd - 1}
+    y="0"
+    width="1"
+    height={height}
+    fill={toHex(palette.wallEdge)}
+  ></rect>
+</svg>
