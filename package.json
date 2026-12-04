@@ -27,25 +27,25 @@
   },
   "dependencies": {
     "@wxx9248/colors": "^1.1.0",
-    "astro": "^7.4.10"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.6",
     "@vitest/browser-playwright": "^5.1.0",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-astro": "^3.2.1",
-    "globals": "^17.14.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
     "lightningcss": "^1.33.0",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2",
     "vitest": "^5.1.0",
-    "wrangler": "^4.160.0"
+    "wrangler": "^4.170.0"
   }
 }
